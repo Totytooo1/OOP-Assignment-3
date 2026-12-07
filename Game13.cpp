@@ -43,12 +43,27 @@ Game13ConsoleUI::Game13ConsoleUI()
     : bgf::ConsoleUI<char>(3) {
 }
 
+std::vector<bgf::Move<char>> Game13Board::get_valid_moves(char symbol) const {
+    std::vector<bgf::Move<char>> valid_moves;
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < columns; ++j) {
+            if (board[i][j] == BLANK) {
+                valid_moves.emplace_back(i, j, symbol);
+            }
+        }
+    }
+    return valid_moves;
+}
+
 std::array<std::shared_ptr<bgf::Player<char>>, 2> Game13ConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
         switch (type) {
+        case bgf::PlayerType::RANDOM:
+            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
         }
