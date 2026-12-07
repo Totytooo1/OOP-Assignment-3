@@ -44,16 +44,22 @@ Game13ConsoleUI::Game13ConsoleUI()
 }
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> Game13ConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, char symbol) {
+    auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
-        return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
-    };
+        bgf::PlayerType type = prompt_player_type(label);
+
+        switch (type) {
+        default:
+            return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+        }
+        };
 
     return {
         create_player("Player X", 'X'),
         create_player("Player O", 'O')
     };
 }
+
 
 std::optional<bgf::Move<char>> Game13ConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
