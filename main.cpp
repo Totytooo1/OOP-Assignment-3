@@ -1,6 +1,8 @@
 #include "BoardGame_Framework.h"
 #include "Game13.h"
 #include "numerical.h"
+#include "SUS.h"
+#include "FourInRow.h"
 #include <iostream>
 #include <limits>
 
@@ -22,7 +24,23 @@ void play_Game13() {
     game.run();
 }
 
+void play_SUS() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_FourInRow() {
+    auto ui = std::make_shared<FourInRowConsoleUI>();
+    auto board = std::make_shared<FourInRowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -31,6 +49,8 @@ int main() {
             << "==============================\n"
             << "1. Numerical Tic-Tac-Toe\n"
             << "2. Game 13: Memory Tic-Tac-Toe\n"
+            << "3. Game 1: SUS Tic-Tac-Toe\n"
+            << "4. Game 2: Four In a Row Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -49,6 +69,12 @@ int main() {
             break;
         case 2:
             play_Game13();
+            break;
+        case 3:
+            play_SUS();
+            break;
+        case 4:
+            play_FourInRow();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
