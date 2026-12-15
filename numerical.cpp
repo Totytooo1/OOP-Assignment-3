@@ -25,18 +25,6 @@ bool NumericalBoard::update_board(const Move<int>& move) {
     ++n_moves;
     return true;
 }
-
-bool NumericalBoard::undo_move(const Move<int>& move) {
-    int x = move.get_x();
-    int y = move.get_y();
-    if (!in_bounds(x, y) || board[x][y] == BLANK) return false;
-
-    used[board[x][y]] = false;
-    board[x][y] = BLANK;
-    --n_moves;
-    return true;
-}
-
 bool NumericalBoard::is_win(const Player<int>&) const {
    for (int i = 0; i < 3; ++i) {
 
@@ -65,10 +53,6 @@ bool NumericalBoard::is_win(const Player<int>&) const {
 
 bool NumericalBoard::is_draw(const Player<int>& player) const {
     return n_moves == 9 && !is_win(player);                         //board full(9) and no winner
-}
-
-std::unique_ptr<Board<int>> NumericalBoard::clone() const { 
-    return std::make_unique<NumericalBoard>(*this);    
 }
 
 std::vector<Move<int>> NumericalBoard::get_valid_moves(int symbol) const { //select all avilable moves(ai, random)
