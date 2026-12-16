@@ -12,23 +12,31 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 qt_add_executable(BoardGamesGUI
     main.cpp
     Theme.h
-    mainwindow.h mainwindow.cpp
-    games/BoardGame_Framework.h
-    games/numerical.h games/numerical.cpp
-    games/Game13.h games/Game13.cpp
-    games/SUS.h games/SUS.cpp
-    games/FourInRow.h games/FourInRow.cpp
-    games/Infinity_Game.h games/Infinity_Game.cpp
-    games/Game3.h games/Game3.cpp
-    games/Game4.h games/Game4.cpp
-    games/Game8.h games/Game8.cpp
-    games/Diamond.h games/Diamond.cpp
-    games/Fourbyfour.h games/Fourbyfour.cpp
-    games/Misere.h games/Misere.cpp
+    GameSession.h
+    mainwindow.h mainwindow.cpp mainwindow.ui
+    BoardGame_Framework.h
+    numerical.h numerical.cpp
+    Game13.h Game13.cpp
+    SUS.h SUS.cpp
+    FourInRow.h FourInRow.cpp
+    Infinity_Game.h Infinity_Game.cpp
+    Game3.h Game3.cpp
+    Game4.h Game4.cpp
+    Game8.h Game8.cpp
+    Diamond.h Diamond.cpp
+    Fourbyfour.h Fourbyfour.cpp
+    Misere.h Misere.cpp
+    dic.txt
 )
 
-target_include_directories(BoardGamesGUI PRIVATE games)
+target_include_directories(BoardGamesGUI PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(BoardGamesGUI PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 set_target_properties(BoardGamesGUI PROPERTIES
     WIN32_EXECUTABLE TRUE
+)
+
+add_custom_command(TARGET BoardGamesGUI POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/dic.txt"
+        "$<TARGET_FILE_DIR:BoardGamesGUI>/dic.txt"
 )

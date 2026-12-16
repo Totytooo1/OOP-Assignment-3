@@ -314,6 +314,13 @@ void GameBoardWidget::refresh() {
             QString::fromStdString(session->statusMessage())
             );
 
+    } else if (session->inputKind() == InputKind::ChosenLetter) {
+
+        statusLabel->setText(
+            QString("Turn: %1")
+                .arg(QString::fromStdString(session->currentPlayerName()))
+            );
+
     } else {
 
         statusLabel->setText(
@@ -835,7 +842,7 @@ const std::vector<GameInfo>& games() {
             [](const PlayerConfig& a, const PlayerConfig& b) {
 
                 return makeSession<char, Game4Board, Game4AIPlayer>(
-                    a, b, 'X', 'O', InputKind::PlayerSymbol, ' '
+                    a, b, 'X', 'O', InputKind::ChosenLetter, ' '
                     );
             }
         },
