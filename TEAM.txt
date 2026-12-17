@@ -1,0 +1,31 @@
+// File with team details and who did which part of the code
+SECTION:       S29,30
+
+ZIP_FILE:      A3_S29_30_Part2_Menna_20250820_20251196_20250675.zip
+
+ID1:           20250820
+NAME1:         Mohamed Ahmed Abdel Atty 
+FILES1:        Game13.cpp , Game13.h (Memory Tic-Tac-Toe) ,
+               Game3.cpp , Game3.h (5 x 5 Tic-Tac-Toe) ,
+               Game4.cpp , Game4.h (Word Tic-Tac-Toe) ,
+               Game8.cpp , Game8.h (Pyramid Tic-Tac-Toe) ,
+               CLI (menu) , GUI & AI Player
+
+ID2:           20250675 
+NAME2:         Menna Allah Sayed Saeed 
+FILES2:        Infinity_Game.cpp , Infinity_Game.h (Infinity Tic-Tac-Toe) ,
+               SUS.cpp , SUS.h (SUS) ,
+               FourInRow.cpp , FourInRow.h (Four-in-a-row) ,
+               UML Diagram , PDF Report , Video ,
+               GUI 
+
+ID3:           20251196 
+NAME3:         Sama Ahmed Nabil 
+FILES3:        numerical.cpp , numerical.h (Numerical Tic-Tac-Toe) ,
+               Misere.cpp , Misere.h (Misère Tic-Tac-Toe) ,
+               Diamond.cpp , Diamond.h (Diamond Tic-Tac-Toe) ,
+               Fourbyfour.cpp , Fourbyfour.h (4 x 4 Tic-Tac-Toe) ,
+               GUI & AI Player
+
+GITHUB:        https://github.com/Totytooo1/OOP-Assignment-3.git
+VIDEO_GUI: https://drive.google.com/file/d/1BR2UNX3rCGYVbDUQT43yTtHOaen7k-qy/view?usp=drive_link
